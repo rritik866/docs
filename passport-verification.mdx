@@ -1,0 +1,64 @@
+---
+title: "Passport Verification"
+---
+
+Verifies an Indian Passport using the passport file number and date of birth.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/passport`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `file_number` | `string` | Yes | Passport file number (8–20 alphanumeric chars) |
+| `dob` | `string` | Yes | Date of birth in `YYYY-MM-DD` format |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/passport" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"file_number":"CA5012345678524","dob":"2015-08-29","orderid":"ORD1010"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/passport?authorization=Basic%20<base64_token>&file_number=CA5012345678524&dob=2015-08-29&orderid=ORD1010"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Passport Verification done successfully",
+  "orderid": "ORD1010",
+  "charge": 4.13,
+  "data": {
+    "status": "Success",
+    "message": "Passport Verification done successfully",
+    "file_number": "CA50XXXXXXX524",
+    "name": "XXXXX PARVEEN",
+    "dob": "2015-08-29",
+    "application_type": "NORMAL",
+    "application_received_date": "2024-07-18"
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Passport verification failed",
+  "orderid": "ORD1010",
+  "data": {
+    "status": "Failure",
+    "message": "Invalid passport details"
+  }
+}
+```

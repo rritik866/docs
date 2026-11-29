@@ -1,0 +1,69 @@
+---
+title: "Driving License Verification"
+---
+
+Verifies an Indian Driving License number using the holder's date of birth.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/dl`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `dl_number` | `string` | Yes | Driving License number (8–25 alphanumeric/hyphen chars) |
+| `dob` | `string` | Yes | Date of birth in `YYYY-MM-DD` format |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/dl" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"dl_number":"WB7320160012780","dob":"1986-04-06","orderid":"ORD1009"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/dl?authorization=Basic%20<base64_token>&dl_number=WB7320160012780&dob=1986-04-06&orderid=ORD1009"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Driving License Verified successfully",
+  "orderid": "ORD1009",
+  "charge": 3.245,
+  "data": {
+    "status": "Success",
+    "message": "Driving License Verified successfully",
+    "dl_number": "WB73XXXX12780",
+    "dob": "198X-0X-06",
+    "class_of_vehicle": "LMV",
+    "non_transport_from": "2016-03-21",
+    "non_transport_to": "2036-03-20",
+    "date_of_issue": "2016-03-21",
+    "dl_status": "ACTIVE",
+    "name": "XXXXX ALAM",
+    "father_or_husband_name": "MD XXXXX",
+    "complete_address": "XXXXXX COLONY WNO.1 XXX. NGR. XXXX. 734010"
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Driving License verification failed",
+  "orderid": "ORD1009",
+  "data": {
+    "status": "Failure",
+    "message": "Invalid Driving License details"
+  }
+}
+```

@@ -1,0 +1,66 @@
+---
+title: "DigiLocker Create URL"
+---
+
+Generates a DigiLocker redirect URL for Aadhaar or PAN consent flow (Step 1).
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/digilocker/create-url`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `document_type` | `string` | Yes | `"aadhaar"` or `"pan"` |
+| `redirect_url` | `string` | Yes | Valid `http://` or `https://` callback URL |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/digilocker/create-url" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"document_type":"aadhaar","redirect_url":"https://example.com/callback","orderid":"ORD1016"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/digilocker/create-url?authorization=Basic%20<base64_token>&document_type=aadhaar&redirect_url=https://example.com/callback&orderid=ORD1016"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Digilocker URL is created",
+  "orderid": "ORD1016",
+  "charge": 2.36,
+  "data": {
+    "verification_id": "2493170",
+    "reference_id": 551863,
+    "url": "https://example.in/v3/digilocker/redirect?data=j3b8m1oo5el0",
+    "status": "Success",
+    "document_requested": ["AADHAAR"],
+    "user_flow": "signup",
+    "redirect_url": "https://example.com/callback",
+    "message": "Digilocker URL is created",
+    "txid": 2493170
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Digilocker URL creation failed",
+  "orderid": "ORD1016",
+  "data": {
+    "status": "Failure",
+    "message": "Invalid redirect_url"
+  }
+}
+```

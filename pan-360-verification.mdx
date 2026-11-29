@@ -1,0 +1,65 @@
+---
+title: "PAN 360 Verification"
+---
+
+Verifies a PAN number and returns extended details including gender, DOB, masked Aadhaar, and Aadhaar link status.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/pan360`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `pan` | `string` | Yes | 10-character PAN number (e.g. `ABCDE1234F`) |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/pan360" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"pan":"ABCDE1234F","orderid":"ORD1003"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/pan360?authorization=Basic%20<base64_token>&pan=ABCDE1234F&orderid=ORD1003"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "PAN verified successfully",
+  "orderid": "ORD1003",
+  "charge": 4.72,
+  "data": {
+    "status": "Success",
+    "pan": "DSXXX1687F",
+    "type": "Individual or Person",
+    "registered_name": "RAHUL KUMAR",
+    "gender": "MALE",
+    "date_of_birth": "30-05-1991",
+    "masked_aadhaar_number": "XXXXXXXX5228",
+    "aadhaar_linked": true,
+    "message": "PAN verified successfully"
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Please enter correct Pan number ",
+  "orderid": "ORD1003",
+  "data": {
+    "status": "Failure",
+    "message": "Please enter correct Pan number "
+  }
+}
+```

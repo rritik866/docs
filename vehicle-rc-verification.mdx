@@ -1,0 +1,69 @@
+---
+title: "Vehicle RC Verification"
+---
+
+Verifies a vehicle registration number (RC) and returns owner, insurance, PUCC, and vehicle specifications.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/vehicle-rc`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `vehicle_number` | `string` | Yes | Vehicle registration number (5–15 alphanumeric chars) |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/vehicle-rc" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"vehicle_number":"WB74BD5997","orderid":"ORD1012"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/vehicle-rc?authorization=Basic%20<base64_token>&vehicle_number=WB74BD5997&orderid=ORD1012"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Vehicle RC Details Verification done successfully",
+  "orderid": "ORD1012",
+  "charge": 5.9,
+  "data": {
+    "status": "Success",
+    "message": "Vehicle RC Details Verification done successfully",
+    "owner": "DUXXXXXASAD",
+    "data": {
+      "status": "VALID",
+      "reg_no": "WBXXXXD5997",
+      "class": "Motor Car(LMV)",
+      "vehicle_manufacturer_name": "MARUTI SUZUKI INDIA LTD",
+      "model": "SWIFT VDI",
+      "rc_status": "ACTIVE",
+      "reg_date": "2014-05-13",
+      "rc_expiry_date": "2029-05-11"
+    }
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Vehicle RC verification failed",
+  "orderid": "ORD1012",
+  "data": {
+    "status": "Failure",
+    "message": "Invalid vehicle number"
+  }
+}
+```

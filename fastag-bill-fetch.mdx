@@ -1,0 +1,70 @@
+---
+title: "Fastag Bill Fetch"
+---
+
+Fetches Fastag wallet/bill details for a vehicle registration number and operator code.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/fastag`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `vehicle_number` | `string` | Yes | Vehicle registration number (5–15 alphanumeric chars) |
+| `opcode` | `string` | Yes | Fastag operator code |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/fastag" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"vehicle_number":"WB74BP2000","opcode":"PAYTM","orderid":"ORD1015"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/fastag?authorization=Basic%20<base64_token>&vehicle_number=WB74BP2000&opcode=PAYTM&orderid=ORD1015"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Fastag Fetch successfully",
+  "orderid": "ORD1015",
+  "charge": 0.15,
+  "data": {
+    "status": "Success",
+    "message": "Fastag Fetch successfully",
+    "data": {
+      "enquiryReferenceId": "TSB754c1c78d4c144578e5b525d51161741",
+      "CustomerName": "junaid",
+      "BillAmount": "1.00",
+      "AdditionalDetails": [
+        { "Name": "Tag Status", "Value": "Active" },
+        { "Name": "Wallet Balance", "Value": "356" },
+        { "Name": "Maximum Permissible Recharge Amount", "Value": "9644" },
+        { "Name": "Model of the vehicle", "Value": "VC4" }
+      ]
+    }
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Fastag fetch failed",
+  "orderid": "ORD1015",
+  "data": {
+    "status": "Failure",
+    "message": "Invalid vehicle number or opcode"
+  }
+}
+```

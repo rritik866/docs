@@ -1,0 +1,68 @@
+---
+title: "GSTIN Verification"
+---
+
+Verifies the validity and business details of a 15-character Indian GSTIN.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/gst`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `gst` | `string` | Yes | 15-character GSTIN (e.g. `19AGVXXX68Q1Z9`) |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/gst" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"gst":"19AGVXXX68Q1Z9","orderid":"ORD1001"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/gst?authorization=Basic%20<base64_token>&gst=19AGVXXX68Q1Z9&orderid=ORD1001"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "GSTIN Exists",
+  "orderid": "ORD1001",
+  "charge": 2.36,
+  "data": {
+    "status": "Success",
+    "GSTIN": "19AGVXXX68Q1Z9",
+    "legal_name_of_business": "Rahul kumar",
+    "trade_name_of_business": "TECH COMPANY",
+    "center_jurisdiction": "I RANGE",
+    "state_jurisdiction": "SILIGURI",
+    "constitution_of_business": "Sole Proprietorship",
+    "taxpayer_type": "Regular",
+    "gst_in_status": "Active",
+    "last_update_date": "2018-04-16",
+    "principal_place_address": "H/73/XX6/N, Siliguri, West Bengal, 734000",
+    "message": "GSTIN Exists"
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Please enter correct GST number ",
+  "orderid": "ORD1001",
+  "data": {
+    "status": "Failure",
+    "message": "Please enter correct GST number "
+  }
+}
+```

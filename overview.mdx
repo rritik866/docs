@@ -1,0 +1,116 @@
+---
+title: "Overview"
+---
+
+Originpay Verification APIs provide instant identity, business, banking, and utility verification services through a unified REST interface.
+
+## Base URL
+
+```text
+https://api.originpay.in/v1/verification
+```
+
+## Authentication
+
+All Verification API endpoints use **Basic Authentication** with your `public_key` and `secret_key` encoded in Base64:
+
+```text
+Base64(public_key:secret_key)
+```
+
+### Option 1: Authorization Header (`GET` & `POST`)
+
+```http
+Authorization: Basic <base64_encoded_credentials>
+```
+
+### Option 2: Query Parameter (`GET` only)
+
+```http
+GET /v1/verification/gst?authorization=Basic%20<base64_encoded_credentials>&gst=19AGVXXX68Q1Z9
+```
+
+> You may pass either `Basic <base64_token>` or `<base64_token>` directly in the `authorization` query parameter.
+
+## Supported Methods
+
+Every Verification API endpoint supports **both `GET` and `POST`**:
+
+- **`GET`**: Pass parameters as URL query parameters.
+- **`POST`**: Pass parameters in the request body (`application/json` or `application/x-www-form-urlencoded`).
+
+## Order ID (`orderid`)
+
+- `orderid` is **optional** on all endpoints.
+- If omitted, Originpay automatically generates one in the format `ORD<timestamp>` (e.g. `ORD1795956580104`).
+- If provided, `orderid` must be **unique per user account**. Reusing an existing `orderid` returns `409 Conflict`.
+
+## Billing & Wallet Flow
+
+1. Your account must have an **active verification plan** and the requested **API enabled**.
+2. Charges are calculated per fetch based on your assigned plan.
+3. The fee is debited from your Originpay wallet before the verification request is processed.
+4. If verification fails or the upstream provider returns an error, the debited amount is **automatically refunded** to your wallet.
+
+## Standard Response Format
+
+### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Verification message",
+  "orderid": "ORD1795956580104",
+  "charge": 2.36,
+  "data": {}
+}
+```
+
+### Error Response
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Error description",
+  "orderid": "ORD1795956580104",
+  "data": null
+}
+```
+
+## HTTP Status Codes
+
+| Status Code | Meaning |
+| :-- | :-- |
+| `200` | Verification completed successfully |
+| `400` | Invalid request parameters or verification failure |
+| `401` | Missing or invalid authentication credentials |
+| `402` | Insufficient wallet balance |
+| `403` | API not enabled for your account, or no active verification plan |
+| `404` | Verification API not found or inactive |
+| `409` | Duplicate `orderid` for your account |
+| `502` | Upstream verification provider error |
+| `503` | No active verification provider available |
+
+## Available Endpoints
+
+| Service | Methods | Endpoint |
+| :-- | :-- | :-- |
+| GSTIN Verification | `GET`, `POST` | `/v1/verification/gst` |
+| PAN Verification | `GET`, `POST` | `/v1/verification/pan` |
+| PAN 360 Verification | `GET`, `POST` | `/v1/verification/pan360` |
+| Bank Account Verification (Advance) | `GET`, `POST` | `/v1/verification/bank-advance` |
+| Bank Account Verification (Simple) | `GET`, `POST` | `/v1/verification/bank-simple` |
+| Bank Verification (Penny Less) | `GET`, `POST` | `/v1/verification/penny-less` |
+| Bank Verification (Penny Drop) | `GET`, `POST` | `/v1/verification/penny-drop` |
+| UPI ID Verification | `GET`, `POST` | `/v1/verification/upi` |
+| Driving License Verification | `GET`, `POST` | `/v1/verification/dl` |
+| Passport Verification | `GET`, `POST` | `/v1/verification/passport` |
+| Voter ID Verification | `GET`, `POST` | `/v1/verification/voter` |
+| Vehicle RC Verification | `GET`, `POST` | `/v1/verification/vehicle-rc` |
+| Company CIN Verification | `GET`, `POST` | `/v1/verification/cin` |
+| Card BIN Checker | `GET`, `POST` | `/v1/verification/card-bin` |
+| Fastag Bill Fetch | `GET`, `POST` | `/v1/verification/fastag` |
+| DigiLocker Create URL | `GET`, `POST` | `/v1/verification/digilocker/create-url` |
+| DigiLocker Get Document | `GET`, `POST` | `/v1/verification/digilocker/get-document` |

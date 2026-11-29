@@ -1,0 +1,68 @@
+---
+title: "Voter ID Verification"
+---
+
+Verifies a Voter ID (EPIC) card number and returns constituency and holder details.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/voter`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `epic_number` | `string` | Yes | Voter EPIC number (6–20 alphanumeric chars) |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/voter" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"epic_number":"GLQ1234255","orderid":"ORD1011"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/voter?authorization=Basic%20<base64_token>&epic_number=GLQ1234255&orderid=ORD1011"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "verification done successfully",
+  "orderid": "ORD1011",
+  "charge": 4.13,
+  "data": {
+    "status": "Success",
+    "message": "verification done successfully",
+    "data": {
+      "epic_number": "GLQxxxx255",
+      "status": "VALID",
+      "name": "xxxxx KUMAR AGARWAL",
+      "age": "38",
+      "gender": "Male",
+      "state": "WEST BENGAL",
+      "assembly_constituency": "SILIGURI",
+      "parliamentary_constituency": "DARJEELING"
+    }
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Voter ID verification failed",
+  "orderid": "ORD1011",
+  "data": {
+    "status": "Failure",
+    "message": "Invalid EPIC number"
+  }
+}
+```

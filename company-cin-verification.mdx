@@ -1,0 +1,74 @@
+---
+title: "Company CIN Verification"
+---
+
+Verifies a 21-character Corporate Identification Number (CIN) and returns company and director details.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/cin`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `cin` | `string` | Yes | 21-character Company CIN (e.g. `U62099WB2023PTC260652`) |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/cin" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"cin":"U62099WB2023PTC260652","orderid":"ORD1013"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/cin?authorization=Basic%20<base64_token>&cin=U62099WB2023PTC260652&orderid=ORD1013"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "CIN Verification done successfully",
+  "orderid": "ORD1013",
+  "charge": 4.72,
+  "data": {
+    "status": "Success",
+    "message": "CIN Verification done successfully",
+    "company_name": "INSPAY DIGITAL PRIVATE LIMITED",
+    "data": {
+      "status": "VALID",
+      "cin": "U62099WB2023PTC260652",
+      "company_name": "INSPAY DIGITAL PRIVATE LIMITED",
+      "incorporation_date": "2023-03-26",
+      "cin_status": "ACTIVE",
+      "director_details": [
+        {
+          "dob": "1987-03-10",
+          "designation": "DIRECTOR",
+          "din": "03376004",
+          "name": "xxx KUMAR AGARWAL"
+        }
+      ]
+    }
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Company CIN verification failed",
+  "orderid": "ORD1013",
+  "data": {
+    "status": "Failure",
+    "message": "Invalid CIN"
+  }
+}
+```

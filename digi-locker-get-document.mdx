@@ -1,0 +1,71 @@
+---
+title: "DigiLocker Get Document"
+---
+
+Fetches the verified Aadhaar or PAN document from DigiLocker using `verification_id` and `reference_id` from Step 1.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/digilocker/get-document`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `verification_id` | `string` | Yes | Returned from DigiLocker Create URL |
+| `reference_id` | `string` | Yes | Returned from DigiLocker Create URL |
+| `document_type` | `string` | Yes | `"AADHAAR"` or `"PAN"` |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/digilocker/get-document" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"verification_id":"24933070","reference_id":"5533863","document_type":"AADHAAR","orderid":"ORD1017"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/digilocker/get-document?authorization=Basic%20<base64_token>&verification_id=24933070&reference_id=5533863&document_type=AADHAAR&orderid=ORD1017"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Aadhaar Card Exists",
+  "orderid": "ORD1017",
+  "charge": 2.36,
+  "data": {
+    "reference_id": 5533863,
+    "verification_id": "24933070",
+    "status": "Success",
+    "name": "XXXX Kumar Agarwal",
+    "uid": "xxxxxxxx5754",
+    "dob": "10-03-1987",
+    "gender": "M",
+    "address": "Ahinsa XXX, India, 734005",
+    "year_of_birth": "1987",
+    "message": "Aadhaar Card Exists"
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "reference_id is invalid.",
+  "orderid": "ORD1017",
+  "data": {
+    "type": "validation_error",
+    "code": "reference_id_value_invalid",
+    "message": "reference_id is invalid.",
+    "status": "Failure",
+    "txid": 2499258
+  }
+}
+```

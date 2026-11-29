@@ -1,0 +1,62 @@
+---
+title: "UPI Verification"
+---
+
+Verifies the validity of a UPI ID (Virtual Payee Address) and returns the registered name at bank.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/upi`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `upi` | `string` | Yes | UPI VPA (e.g. `username@bank`) |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/upi" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"upi":"rahul@oksbi","orderid":"ORD1008"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/upi?authorization=Basic%20<base64_token>&upi=rahul@oksbi&orderid=ORD1008"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "VPA verification successful",
+  "orderid": "ORD1008",
+  "charge": 2.5,
+  "data": {
+    "status": "Success",
+    "nameAtBank": "RCXXXFT",
+    "accountExists": "YES",
+    "message": "VPA verification successful"
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Please provide a valid Virtual Payee Address.",
+  "orderid": "ORD1008",
+  "data": {
+    "status": "Failure",
+    "nameAtBank": null,
+    "accountExists": null,
+    "message": "Please provide a valid Virtual Payee Address."
+  }
+}
+```

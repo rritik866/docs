@@ -1,0 +1,63 @@
+---
+title: "Bank Verification (Simple)"
+---
+
+Verifies a bank account number and IFSC and returns account holder name and UTR.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/bank-simple`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `account_number` | `string` | Yes | Bank account number (6–25 alphanumeric chars) |
+| `ifsc` | `string` | Yes | 11-character IFSC code (e.g. `SBIN0001266`) |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/bank-simple" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"account_number":"39470006171","ifsc":"SBIN0001266","orderid":"ORD1005"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/bank-simple?authorization=Basic%20<base64_token>&account_number=39470006171&ifsc=SBIN0001266&orderid=ORD1005"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Bank Account details verified successfully",
+  "orderid": "ORD1005",
+  "charge": 3,
+  "data": {
+    "status": "Success",
+    "Account Number": "3947xxx6171",
+    "Ifsc Code": "SBIN0001266",
+    "nameAtBank": "Mrs. CHHASATIYA SALEHABEN",
+    "utr": "510714003692",
+    "message": "Bank Account details verified successfully"
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Please enter correct Account number ",
+  "orderid": "ORD1005",
+  "data": {
+    "status": "Failure",
+    "message": "Please enter correct Account number "
+  }
+}
+```

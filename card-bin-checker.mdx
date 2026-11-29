@@ -1,0 +1,64 @@
+---
+title: "Card BIN Checker"
+---
+
+Checks the first 6 digits of a debit or credit card (BIN) and returns network, card type, level, country, and issuer bank.
+
+**Endpoint:** `GET` / `POST` `https://api.originpay.in/v1/verification/card-bin`
+
+#### Parameters
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `card` | `string` | Yes | First 6 digits of the card number (e.g. `479959`) |
+| `orderid` | `string` | No | Unique order ID per user |
+
+#### Example Request
+
+```bash
+curl -X POST "https://api.originpay.in/v1/verification/card-bin" \
+  -H "Authorization: Basic <base64_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"card":"479959","orderid":"ORD1014"}'
+```
+
+```bash
+curl -X GET "https://api.originpay.in/v1/verification/card-bin?authorization=Basic%20<base64_token>&card=479959&orderid=ORD1014"
+```
+
+#### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Card bin checked Successfully",
+  "orderid": "ORD1014",
+  "charge": 0.3,
+  "data": {
+    "status": "Success",
+    "bin": "479959",
+    "cardNetwork": "VISA",
+    "cardType": "CREDIT",
+    "cardLevel": "VISA REWARDS",
+    "country": "INDIA",
+    "issuerBank": "SBI",
+    "message": "Card bin checked Successfully"
+  }
+}
+```
+
+#### Failure Response (`400 Bad Request`)
+
+```json
+{
+  "success": false,
+  "statusCode": 400,
+  "message": "Bin Number Invalid",
+  "orderid": "ORD1014",
+  "data": {
+    "status": "Failure",
+    "message": "Bin Number Invalid"
+  }
+}
+```

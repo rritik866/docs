@@ -197,6 +197,34 @@
                   "add-vendor",
                   "split-settlement"
                 ]
+              },
+              {
+                "group": "Verification Suite",
+                "pages": [
+                  "overview",
+                  {
+                    "group": "Developer APIs",
+                    "pages": [
+                      "gstin-verification",
+                      "pan-verification",
+                      "pan-360-verification",
+                      "bank-verification-advance",
+                      "bank-verification-simple",
+                      "penny-less",
+                      "penny-drop",
+                      "upi-verification",
+                      "driving-license-verification",
+                      "passport-verification",
+                      "voter-id-verification",
+                      "vehicle-rc-verification",
+                      "company-cin-verification",
+                      "card-bin-checker",
+                      "fastag-bill-fetch",
+                      "digi-locker-create-url",
+                      "digi-locker-get-document"
+                    ]
+                  }
+                ]
               }
             ]
           },
